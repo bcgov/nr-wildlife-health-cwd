@@ -628,6 +628,26 @@ def create_chart(
     # Apply the same styling as the turnaround-time chart.
     apply_dashboard_theme(fig)
 
+    # Highlight annual hunting season
+    for year in range(CHART_START_DATE.year, CHART_X_END.year + 1):
+    
+        season_start = pd.Timestamp(year=year, month=9, day=1)
+        season_end = pd.Timestamp(year=year, month=12, day=15)
+    
+        # Clip shading to the displayed reporting window
+        shade_start = max(season_start, CHART_START_DATE)
+        shade_end = min(season_end, CHART_X_END)
+    
+        if shade_start < shade_end:
+            fig.add_vrect(
+                x0=shade_start,
+                x1=shade_end,
+                fillcolor=DASHBOARD_COLORS["orange"],
+                opacity=0.15,
+                layer="below",
+                line_width=0,
+            )
+
     # -------------------------------------------------------------------------
     # Total sample count
     # -------------------------------------------------------------------------
